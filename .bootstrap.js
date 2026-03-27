@@ -77,7 +77,11 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add react-hook-form@^7.54.0",
+    "bun add @hookform/resolvers@^3.9.0",
+    "bun add zod@^3.23.8"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
