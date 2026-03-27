@@ -135,7 +135,7 @@ const seedData = () => {
 export function useMockData() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [documents, setDocuments] = useState<Document[]>([]);
-  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>(seedData().personalInfo);
+  const [personalInfo, setPersonalInfo] = useState<PersonalInfo | null>(null);
   useEffect(() => {
     const stored = localStorage.getItem('gcuh_patient_data');
     if (stored) {
@@ -143,7 +143,7 @@ export function useMockData() {
         const data = JSON.parse(stored);
         setAppointments(data.appointments || []);
         setDocuments(data.documents || []);
-        setPersonalInfo(data.personalInfo || seedData().personalInfo);
+        setPersonalInfo(data.personalInfo || null);
       } catch (err) {
         console.error('Failed to parse stored data:', err);
         const initial = seedData();
@@ -175,7 +175,7 @@ export function useMockData() {
   return {
     appointments,
     documents,
-    personalInfo,
+    personalInfo: personalInfo || seedData().personalInfo,
     updateData,
   };
 }
