@@ -11,6 +11,8 @@ import { Toaster } from 'sonner';
 import '@/index.css'
 import { LoginPage } from '@/pages/LoginPage'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { AppointmentsPage } from '@/pages/AppointmentsPage'
+import { DocumentsPage } from '@/pages/DocumentsPage'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
@@ -19,6 +21,8 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/dashboard" element={<AuthGuard><DashboardPage /></AuthGuard>} />
+            <Route path="/appointments" element={<AuthGuard><AppointmentsPage /></AuthGuard>} />
+            <Route path="/documents" element={<AuthGuard><DocumentsPage /></AuthGuard>} />
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
           </Routes>
           <Toaster richColors closeButton position="top-right" />
