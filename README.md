@@ -2,7 +2,7 @@
 
 A secure, professional patient portal for Gold Coast University Hospital that enables patients to manage their healthcare journey digitally. Built with React, TypeScript, and the UiPath SDK, this application provides SMS-based authentication, comprehensive personal health information management, medical document uploads, appointment scheduling, and real-time updates.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/randrewsuipath/gold-coast-university-hospital-patient-portal)
 
 ## Overview
 
@@ -145,7 +145,7 @@ The application uses OAuth 2.0 authentication via the UiPath SDK:
 
 ### Cloudflare Pages
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/randrewsuipath/gold-coast-university-hospital-patient-portal)
 
 #### Manual Deployment
 
