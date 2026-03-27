@@ -84,8 +84,16 @@ export function DashboardPage() {
             return (
               <div key={idx} className="bg-white border border-gray-200 rounded-lg p-4">
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded bg-${stat.color}-50`}>
-                    <Icon className={`w-5 h-5 text-${stat.color}-600`} />
+                  <div className={`p-2 rounded ${
+                    stat.color === 'blue' ? 'bg-blue-50' :
+                    stat.color === 'teal' ? 'bg-teal-50' :
+                    stat.color === 'green' ? 'bg-green-50' : 'bg-gray-50'
+                  }`}>
+                    <Icon className={`w-5 h-5 ${
+                      stat.color === 'blue' ? 'text-blue-600' :
+                      stat.color === 'teal' ? 'text-teal-600' :
+                      stat.color === 'green' ? 'text-green-600' : 'text-gray-600'
+                    }`} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-gray-500 uppercase tracking-wide">{stat.label}</p>
@@ -107,11 +115,21 @@ export function DashboardPage() {
                   <button
                     key={idx}
                     onClick={action.action}
-                    className={`w-full flex items-center justify-between p-4 bg-${action.color}-50 border border-${action.color}-200 rounded-lg hover:bg-${action.color}-100 transition-colors`}
+                    className={`w-full flex items-center justify-between p-4 rounded-lg transition-colors ${
+                      action.color === 'red' ? 'bg-red-50 border border-red-200 hover:bg-red-100' :
+                      action.color === 'yellow' ? 'bg-yellow-50 border border-yellow-200 hover:bg-yellow-100' :
+                      'bg-gray-50 border border-gray-200 hover:bg-gray-100'
+                    }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-5 h-5 text-${action.color}-600`} />
-                      <span className={`text-sm font-medium text-${action.color}-900`}>{action.text}</span>
+                      <Icon className={`w-5 h-5 ${
+                        action.color === 'red' ? 'text-red-600' :
+                        action.color === 'yellow' ? 'text-yellow-600' : 'text-gray-600'
+                      }`} />
+                      <span className={`text-sm font-medium ${
+                        action.color === 'red' ? 'text-red-900' :
+                        action.color === 'yellow' ? 'text-yellow-900' : 'text-gray-900'
+                      }`}>{action.text}</span>
                     </div>
                     <span className="text-xs text-gray-500">Click to complete →</span>
                   </button>
